@@ -1,0 +1,7 @@
+mnemonic,form,input_type,output_type,core,mode,latency_cycles,throughput_cycles,nanoseconds,reference,reference_cycles,rounds,intrinsics,uops,ports
+LDAPR,"x, [x]",u64,u64,Super,standard,3.011,1.197,0.2331,add x,1.000,3,,,
+LDAPRB,"w, [x]",u8,u8,Super,standard,,1.131,0.2333,add x,1.000,3,,,
+LDAPRH,"w, [x]",u16,u16,Super,standard,,1.137,0.2330,add x,1.000,3,,,
+LDAPR,"x, [x]",u64,u64,Performance,standard,3.012,1.179,0.7416,add x,1.000,3,,,
+LDAPRB,"w, [x]",u8,u8,Performance,standard,,1.182,0.7416,add x,1.000,3,,,
+LDAPRH,"w, [x]",u16,u16,Performance,standard,,1.186,0.7403,add x,1.000,3,,,

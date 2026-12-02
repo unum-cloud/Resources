@@ -4,6 +4,6 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 cargo fmt --check
 if command -v taplo > /dev/null 2>&1 && [ -f .taplo.toml ]; then
-    taplo fmt --check Cargo.toml rust-toolchain.toml .taplo.toml
+    RUST_LOG=warn taplo fmt --check Cargo.toml rust-toolchain.toml .taplo.toml
 fi
 cargo clippy --locked --all-targets -- -D warnings

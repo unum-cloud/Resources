@@ -1,0 +1,9 @@
+mnemonic,form,input_type,output_type,core,mode,latency_cycles,throughput_cycles,nanoseconds,reference,reference_cycles,rounds,intrinsics,uops,ports
+SHA256H,"q, q, v.4s",u32,u32,Super,standard,3.983,2.000,0.2335,add x,1.000,3,vsha256hq_u32,,
+SHA256H2,"q, q, v.4s",u32,u32,Super,standard,4.000,1.986,0.2333,add x,1.000,3,vsha256h2q_u32,,
+SHA256SU0,"v.4s, v.4s",u32,u32,Super,standard,1.994,1.003,0.2336,add x,1.000,4,vsha256su0q_u32,,
+SHA256SU1,"v.4s, v.4s, v.4s",u32,u32,Super,standard,2.990,1.000,0.2336,add x,1.000,3,vsha256su1q_u32,,
+SHA256H,"q, q, v.4s",u32,u32,Performance,standard,3.986,2.000,0.7436,add x,1.000,3,vsha256hq_u32,,
+SHA256H2,"q, q, v.4s",u32,u32,Performance,standard,3.979,2.003,0.7449,add x,1.000,3,vsha256h2q_u32,,
+SHA256SU0,"v.4s, v.4s",u32,u32,Performance,standard,1.996,1.002,0.7429,add x,1.000,3,vsha256su0q_u32,,
+SHA256SU1,"v.4s, v.4s, v.4s",u32,u32,Performance,standard,2.986,1.000,0.7442,add x,1.000,3,vsha256su1q_u32,,

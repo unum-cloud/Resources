@@ -1,0 +1,9 @@
+mnemonic,form,input_type,output_type,core,mode,latency_cycles,throughput_cycles,nanoseconds,reference,reference_cycles,rounds,intrinsics,uops,ports
+AESE,"v.16b, v.16b",u8,u8,Super,standard,2.042,0.281,0.2335,add x,1.000,8,vaeseq_u8,,
+AESMC,"v.16b, v.16b",u8,u8,Super,standard,2.034,0.260,0.2345,add x,1.000,10,vaesmcq_u8,,
+PMULL,"v.1q, v.1d, v.1d",p64,p128,Super,standard,2.976,0.251,0.2335,add x,1.000,8,vmull_p64,,
+PMULL2,"v.1q, v.2d, v.2d",p64,p128,Super,standard,2.988,0.250,0.2336,add x,1.000,7,vmull_high_p64,,
+AESE,"v.16b, v.16b",u8,u8,Performance,standard,2.636,0.389,0.7429,add x,1.000,6,vaeseq_u8,,
+AESMC,"v.16b, v.16b",u8,u8,Performance,standard,2.700,0.334,0.7423,add x,1.000,5,vaesmcq_u8,,
+PMULL,"v.1q, v.1d, v.1d",p64,p128,Performance,standard,2.972,0.337,0.7449,add x,1.000,4,vmull_p64,,
+PMULL2,"v.1q, v.2d, v.2d",p64,p128,Performance,standard,2.986,0.337,0.7442,add x,1.000,3,vmull_high_p64,,

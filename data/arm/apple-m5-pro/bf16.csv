@@ -1,0 +1,13 @@
+mnemonic,form,input_type,output_type,core,mode,latency_cycles,throughput_cycles,nanoseconds,reference,reference_cycles,rounds,intrinsics,uops,ports
+SHLL,"v.4s, v.4h, #imm",bf16,f32,Super,standard,1.994,0.270,0.2336,add x,1.000,6,vcvt_f32_bf16,,
+BFDOT,"v.4s, v.8h, v.8h",bf16,f32,Super,standard,3.000,0.999,0.2340,add x,1.000,4,vbfdotq_f32,,
+BFMLALB,"v.4s, v.8h, v.8h",bf16,f32,Super,standard,3.967,0.312,0.2333,add x,1.000,4,vbfmlalbq_f32,,
+BFMLALT,"v.4s, v.8h, v.8h",bf16,f32,Super,standard,3.966,0.300,0.2336,add x,1.000,7,vbfmlaltq_f32,,
+BFCVTN,"v.4h, v.4s",f32,bf16,Super,standard,2.982,0.250,0.2333,add x,1.000,6,vcvt_bf16_f32,,
+BFMMLA,"v.4s, v.8h, v.8h",bf16,f32,Super,standard,4.988,2.268,0.2338,add x,1.000,7,,,
+SHLL,"v.4s, v.4h, #imm",bf16,f32,Performance,standard,1.993,0.334,0.7429,add x,1.000,3,vcvt_f32_bf16,,
+BFDOT,"v.4s, v.8h, v.8h",bf16,f32,Performance,standard,2.601,1.339,0.7429,add x,1.000,4,vbfdotq_f32,,
+BFMLALB,"v.4s, v.8h, v.8h",bf16,f32,Performance,standard,3.979,0.453,0.7442,add x,1.000,3,vbfmlalbq_f32,,
+BFMLALT,"v.4s, v.8h, v.8h",bf16,f32,Performance,standard,3.972,0.422,0.7442,add x,1.000,4,vbfmlaltq_f32,,
+BFCVTN,"v.4h, v.4s",f32,bf16,Performance,standard,2.979,0.334,0.7436,add x,1.000,4,vcvt_bf16_f32,,
+BFMMLA,"v.4s, v.8h, v.8h",bf16,f32,Performance,standard,5.122,2.675,0.7436,add x,1.000,5,,,

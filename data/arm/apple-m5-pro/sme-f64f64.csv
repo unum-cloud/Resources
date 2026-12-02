@@ -1,0 +1,5 @@
+mnemonic,form,input_type,output_type,core,mode,latency_cycles,throughput_cycles,nanoseconds,reference,reference_cycles,rounds,intrinsics,uops,ports
+FMOPA,"za.d, p/m, p/m, z.d, z.d",f64,f64,Super,streaming,4.045,0.974,0.2375,add z.s,2.993,3,svmopa_za64_f64_m,,
+FMOPS,"za.d, p/m, p/m, z.d, z.d",f64,f64,Super,streaming,4.061,0.975,0.2375,add z.s,2.993,3,svmops_za64_f64_m,,
+FMOPA,"za.d, p/m, p/m, z.d, z.d",f64,f64,Performance,streaming,3.788,3.782,0.8066,add z.s,2.721,5,svmopa_za64_f64_m,,
+FMOPS,"za.d, p/m, p/m, z.d, z.d",f64,f64,Performance,streaming,3.764,3.784,0.8080,add z.s,2.721,3,svmops_za64_f64_m,,

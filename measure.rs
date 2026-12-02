@@ -195,6 +195,10 @@ struct Arguments {
     /// Passes over every form and core kind; each row is the median of the passes that settled.
     #[arg(long, default_value_t = 3)]
     runs: u32,
+    /// Name of the core kind on a host whose kernel hides the hybrid layout, like WSL, in place of
+    /// `core`.
+    #[arg(long)]
+    core: Option<String>,
 }
 
 enum Error {
@@ -211,6 +215,10 @@ enum Error {
         source: io::Error,
     },
     Unsettled(Unsettled),
+    /// `--core` names one core kind, but the host reports several.
+    Named {
+        kinds: usize,
+    },
 }
 
 impl fmt::Display for Error {
@@ -222,6 +230,12 @@ impl fmt::Display for Error {
             }
             Error::Pin { cpu, source } => write!(formatter, "pinning to CPU {cpu}: {source}"),
             Error::Unsettled(unsettled) => write!(formatter, "{unsettled}"),
+            Error::Named { kinds } => {
+                write!(
+                    formatter,
+                    "--core names one core kind, but the host reports {kinds}"
+                )
+            }
         }
     }
 }
@@ -762,6 +776,17 @@ fn current_cpu() -> usize {
     unsafe { libc::sched_getcpu() as usize }
 }
 
+/// Gives the host's only core kind the `--core` name, when there is one.
+fn named(mut kinds: Vec<CoreKind>, core: Option<String>) -> Result<Vec<CoreKind>, Error> {
+    if let Some(core) = core {
+        match kinds.as_mut_slice() {
+            [kind] => kind.name = core,
+            _ => return Err(Error::Named { kinds: kinds.len() }),
+        }
+    }
+    Ok(kinds)
+}
+
 fn run(arguments: Arguments) -> Result<(), Error> {
     let chip = match arguments.chip {
         Some(chip) => chip,
@@ -777,7 +802,7 @@ fn run(arguments: Arguments) -> Result<(), Error> {
             ),
         }
     }
-    let kinds = core_kinds()?;
+    let kinds = named(core_kinds()?, arguments.core)?;
     let runs = arguments.runs.max(1);
     let budget = BILLING_PERIOD / (forms.len() * kinds.len()) as u32 / runs;
     println!(

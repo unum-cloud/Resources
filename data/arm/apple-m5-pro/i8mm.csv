@@ -1,0 +1,3 @@
+mnemonic,form,input_type,output_type,core,mode,latency_cycles,throughput_cycles,nanoseconds,reference,reference_cycles,rounds,intrinsics,uops,ports
+SMMLA,"v.4s, v.16b, v.16b",i8,i32,Super,standard,5.944,0.599,0.2335,add x,1.000,7,,,
+SMMLA,"v.4s, v.16b, v.16b",i8,i32,Performance,standard,5.957,0.807,0.7442,add x,1.000,7,,,

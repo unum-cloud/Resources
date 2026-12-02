@@ -106,7 +106,7 @@ cargo run --release                      # writes data/<isa>/<chip>/<extension>.
 cargo run --release -- --runs 5          # the median of five passes
 ```
 
-The chip folder defaults to the lowercased CPU brand string, and `--chip` overrides it.
+The chip folder defaults to the lowercased CPU brand string, and `--chip` overrides it; `--core` names the core kind where the kernel hides the hybrid layout, as WSL does.
 
 ## Row Columns
 
